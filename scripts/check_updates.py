@@ -516,12 +516,11 @@ def check_mise(binary: str | None) -> list[dict[str, str]]:
         info = info if isinstance(info, dict) else {}
         current = str(info.get("current") or "")
         latest = str(info.get("latest") or info.get("requested") or "")
-        # Omarchy 4.5 declares lazy system tools in
-        # /etc/mise/conf.d/omarchy-tools.toml. `mise outdated --json` reports
-        # those not-yet-installed tools with current=null, but `mise up` (what
-        # the Update button and omarchy-update-mise run) leaves missing lazy
-        # tools alone — they install on first use. Skip them so the count
-        # matches what `mise up` would actually pull in.
+        # `mise outdated --json` reports tools that are not installed with
+        # current=null, and `mise up` (what the Update button and
+        # omarchy-update-mise run) only upgrades installed tools. Skip missing
+        # or already-current entries so the count matches what `mise up` would
+        # actually pull in.
         if not current or not latest or current == latest:
             continue
         name = str(key).split("@")[0]
@@ -695,7 +694,7 @@ def main() -> int:
         collect_repo("mise", "mise",
             with_links(mise_updates, mise_urls, mise_fallback_url),
             mise_pkgs, "mise.svg",
-            "MISE_MINIMUM_RELEASE_AGE=0 mise up; echo; read -n 1 -s -r -p 'Done. Press any key to close'",
+            "MISE_MINIMUM_RELEASE_AGE=0 mise up; if gum confirm --default=false 'Prune unused mise versions and clear the mise cache?'; then mise prune --yes; mise cache clear; fi; echo; read -n 1 -s -r -p 'Done. Press any key to close'",
             mise is not None),
     ]
 

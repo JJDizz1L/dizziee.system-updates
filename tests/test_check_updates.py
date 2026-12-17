@@ -131,9 +131,9 @@ class CheckMiseTests(unittest.TestCase):
         self.responses.extend([None, None])
         self.assertEqual(check_updates.check_mise("/usr/bin/mise"), [])
 
-    def test_skips_missing_lazy_tools(self):
-        # Omarchy 4.5 lazy system tools report current=null; `mise up`
-        # leaves them alone, so they must not count as updates.
+    def test_skips_uninstalled_tools(self):
+        # Uninstalled tools report current=null; `mise up` leaves them alone,
+        # so they must not count as updates.
         self.responses.append({"codex": {"current": None, "latest": "0.163.0"},
                                "claude": {"current": "2.0", "latest": "3.0"}})
         result = check_updates.check_mise("/usr/bin/mise")
@@ -574,7 +574,10 @@ class MainIntegrationTests(unittest.TestCase):
         self.assertEqual(mise[0]["count"], 2)
         self.assertEqual(mise[0]["pkgCount"], 8)
         self.assertTrue(mise[0]["installed"])
-        self.assertIn("mise up", mise[0]["updateCmd"])
+        self.assertIn("MISE_MINIMUM_RELEASE_AGE=0 mise up", mise[0]["updateCmd"])
+        self.assertIn("gum confirm --default=false", mise[0]["updateCmd"])
+        self.assertIn("mise prune --yes", mise[0]["updateCmd"])
+        self.assertIn("mise cache clear", mise[0]["updateCmd"])
         self.assertEqual(result["total"], 6)
         self.assertEqual(self.saved["mise"], 8)
 

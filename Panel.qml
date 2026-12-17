@@ -71,7 +71,7 @@ Panel {
     "flatpak": "flatpak update; echo; read -n 1 -s -r -p 'Done. Press any key to close'",
     "omarchy": "omarchy update; echo; read -n 1 -s -r -p 'Done. Press any key to close'",
     "plugins": "omarchy plugin update --yes; omarchy theme update; echo; read -n 1 -s -r -p 'Done. Press any key to close'",
-    "mise": "MISE_MINIMUM_RELEASE_AGE=0 mise up; echo; read -n 1 -s -r -p 'Done. Press any key to close'"
+    "mise": "MISE_MINIMUM_RELEASE_AGE=0 mise up; if gum confirm --default=false 'Prune unused mise versions and clear the mise cache?'; then mise prune --yes; mise cache clear; fi; echo; read -n 1 -s -r -p 'Done. Press any key to close'"
   })
   readonly property var aurHelpers: ["checkupdates-aur", "yay", "paru"]
 
