@@ -40,7 +40,7 @@ Panel {
   readonly property string barIcon: root.total > 0 ? "󰜈" : "󰏗"
   readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.45)
-  readonly property string fontFamily: root.bar ? root.bar.fontFamily : "JetBrainsMono Nerd Font"
+  readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
   Commons.Translations {
     id: strings
     directory: Qt.resolvedUrl("i18n")
@@ -567,7 +567,7 @@ Panel {
 
         RowLayout {
           Layout.fillWidth: true
-          spacing: 8
+          spacing: Style.space(8)
 
           Text {
             textFormat: Text.PlainText
@@ -685,7 +685,7 @@ Panel {
                   }
 
                   ColumnLayout {
-                    spacing: 1
+                    spacing: Style.space(1)
 
                     Text {
                       textFormat: Text.PlainText
